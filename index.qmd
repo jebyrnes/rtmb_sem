@@ -1,0 +1,9 @@
+---
+title: "Intro"
+format: html
+---
+
+
+Here is my attempt at putting together a mildly coherent tutorial introducing the [RTMB](https://kaskr.r-universe.dev/RTMB) package as seen in @RTMB and then showing how it can be used to fit simple to complex piecewise Structural Equation Models. This is a work in progress, and I'm not sure if I'm ever even going to use it myself, but, it's fun! Note: some Claude used when I really ran into a wall (e.g., teaching myself copulas), but, man, it was often wrong or produced unintelligible results, which was refreshing. Hopefully, this all serves as a good explainer for the curious, and, feel free to [drop me a line](mailto:jarrett.byrnes@umb.edu) if you have thoughts or suggestions.
+
+**References**

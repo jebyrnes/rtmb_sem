@@ -1,0 +1,25 @@
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "Structural Equation Modeling with RTMB"
+  author: "Jarrett Byrnes"
+  date: "12/29/2026"
+  chapters:
+    - index.qmd
+    - linreg_rtmb.qmd
+    - categorical.qmd
+    - sem.qmd
+    - sem_fit.qmd
+    - sem_predict.qmd
+    - latent.qmd
+    - correlated_error.qmd
+    - sem_with_latent.qmd
+    - bayesian_sem.qmd 
+
+bibliography: rtmb_references.bib
+
+format:
+  html:
+    theme: cosmo
