@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Full Luxury Bayesian SEM with RTMB and tmbstan</title>
+<title>10&nbsp; Full Luxury Bayesian SEM with RTMB and tmbstan – Structural Equation Modeling with RTMB</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -55,34 +55,198 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
-<script src="bayesian_sem_files/libs/clipboard/clipboard.min.js"></script>
-<script src="bayesian_sem_files/libs/quarto-html/quarto.js" type="module"></script>
-<script src="bayesian_sem_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="bayesian_sem_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
-<script src="bayesian_sem_files/libs/quarto-html/popper.min.js"></script>
-<script src="bayesian_sem_files/libs/quarto-html/tippy.umd.min.js"></script>
-<script src="bayesian_sem_files/libs/quarto-html/anchor.min.js"></script>
-<link href="bayesian_sem_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="bayesian_sem_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="bayesian_sem_files/libs/bootstrap/bootstrap.min.js"></script>
-<link href="bayesian_sem_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="bayesian_sem_files/libs/bootstrap/bootstrap-d6a003b94517c951b2d65075d42fb01b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./sem_with_latent.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
 
 
 </head>
 
-<body class="fullcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
-<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bayesian_sem.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Full Luxury Bayesian SEM with RTMB and tmbstan</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Structural Equation Modeling with RTMB</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Intro</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./linreg_rtmb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Exploring RTMB with Palmer Penguins: Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./categorical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Categorical Values in Analyses with RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Piecewise Structural Equation Modeling in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem_fit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Assesing Whole Model Fit for SEMs in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem_predict.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Counterfactual Prediction and Simulation with SEMs in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Latent Variables with RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./correlated_error.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Correlated Errors, SEM, Instrumental Variables, and RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem_with_latent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Full SEM with Latent Variables in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bayesian_sem.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Full Luxury Bayesian SEM with RTMB and tmbstan</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#bayes-and-tmb" id="toc-bayes-and-tmb" class="nav-link active" data-scroll-target="#bayes-and-tmb"><span class="header-section-number">10.1</span> Bayes and TMB</a></li>
+  <li><a href="#ok-but-show-us-the-bayesian-sem-already-with-priors" id="toc-ok-but-show-us-the-bayesian-sem-already-with-priors" class="nav-link" data-scroll-target="#ok-but-show-us-the-bayesian-sem-already-with-priors"><span class="header-section-number">10.2</span> OK, But Show Us the Bayesian SEM Already! With Priors!</a></li>
+  <li><a href="#ok-tell-us-how-to-put-a-prior-in-allready" id="toc-ok-tell-us-how-to-put-a-prior-in-allready" class="nav-link" data-scroll-target="#ok-tell-us-how-to-put-a-prior-in-allready"><span class="header-section-number">10.3</span> OK, TELL US HOW TO PUT A PRIOR IN ALLREADY</a></li>
+  <li><a href="#where-do-we-go.-from-here" id="toc-where-do-we-go.-from-here" class="nav-link" data-scroll-target="#where-do-we-go.-from-here"><span class="header-section-number">10.4</span> Where Do We Go…. FROM HERE!!</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Full Luxury Bayesian SEM with RTMB and tmbstan</h1>
+<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Full Luxury Bayesian SEM with RTMB and tmbstan</span></h1>
 </div>
 
 
@@ -100,10 +264,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>This exploration into using RTMB for Structural Equation Modeling has been a hoot. But, one goal I’ve always tried to hit is Fully Automated Luxury G- I mean, Fully Automated Luxury Bayesian Structural Equation Modeling. I wrote a little bit on how to do <a href="https://jebyrnes.github.io/bayesian_sem/bayesian_sem.html#latent-variables">SEM with brms last year</a> while procasticoding (which, honestly, this series arises out of as well).</p>
-<section id="bayes-and-tmb" class="level2">
-<h2 class="anchored" data-anchor-id="bayes-and-tmb">Bayes and TMB</h2>
+<section id="bayes-and-tmb" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="bayes-and-tmb"><span class="header-section-number">10.1</span> Bayes and TMB</h2>
 <p>And, given that <a href="https://github.com/kaskr/tmbstan">tmbstan</a> can turn other objects created with TMB - such as those from glmmTMB and sdmTMB into full Bayesian fits, we should be able to do so as here. Well, because of that, and the author of both tmbstan and RTMB is the same person. HA!</p>
-<p>Oh, and check out <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0197954"><span class="citation" data-cites="monnahanNoUturnSamplingFast2018">@monnahanNoUturnSamplingFast2018</span></a> for the deep dive details!</p>
+<p>Oh, and check out <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0197954"><span class="citation" data-cites="monnahanNoUturnSamplingFast2018">Monnahan and Kristensen (<span>2018</span>)</span></a> for the deep dive details!</p>
 <p>There is a vignette in tmbstan showing how to take an object created by <code>MakeADFun()</code> and just putting it into a call by <code>tmbstan()</code> and… it just works. The only big difference is you need to <code>REPORT()</code> things out to get their posterior. Here’s an example.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(RTMB)</span>
@@ -170,9 +334,9 @@ Chain 1: Iteration: 1600 / 2000 [ 80%]  (Sampling)
 Chain 1: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 Chain 1: Iteration: 2000 / 2000 [100%]  (Sampling)
 Chain 1: 
-Chain 1:  Elapsed Time: 2.535 seconds (Warm-up)
-Chain 1:                1.716 seconds (Sampling)
-Chain 1:                4.251 seconds (Total)
+Chain 1:  Elapsed Time: 4.811 seconds (Warm-up)
+Chain 1:                3.362 seconds (Sampling)
+Chain 1:                8.173 seconds (Total)
 Chain 1: </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(linreg_stan)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -196,14 +360,14 @@ attr(,"package")
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>post <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(linreg_stan)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>linreg_obj<span class="sc">$</span><span class="fu">report</span>(post[<span class="dv">1</span>,])<span class="sc">$</span>sigma</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 4.551979</code></pre>
+<pre><code>[1] 4.372824</code></pre>
 </div>
 </div>
 <p>I’m not outputting the hat values as they’re rather long - but you could!</p>
 <p>Wrap some of this in a nice <code>lapply()</code> or somesuch, and, Bob’s your uncle, you can get all of the derived quantities you want.</p>
 </section>
-<section id="ok-but-show-us-the-bayesian-sem-already-with-priors" class="level2">
-<h2 class="anchored" data-anchor-id="ok-but-show-us-the-bayesian-sem-already-with-priors">OK, But Show Us the Bayesian SEM Already! With Priors!</h2>
+<section id="ok-but-show-us-the-bayesian-sem-already-with-priors" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="ok-but-show-us-the-bayesian-sem-already-with-priors"><span class="header-section-number">10.2</span> OK, But Show Us the Bayesian SEM Already! With Priors!</h2>
 <p>All right, all right, calm down. I knew a little linear regression wouldn’t calm you. Let’s take the <em>Spartina</em> example - where genetic distance affects the latent of performance - from before. Now, you’ll note that I have a bunch of scaled variables when I load the data. That’s actually from <a href="https://jebyrnes.github.io/bayesian_sem/bayesian_sem.html#latent-variables">here</a> where I mucked about with latent variables and <code>brms</code>. I found it helped make priors simpler and sped convergence.</p>
 <p>So, let’s rewrite that model with the scaled variables. I’m also going to hold to the unstandardized parameterization of <code>performance</code> - fixing its variance - rather than fixing one of the loadings to 1.</p>
 <p>Given that our indicators have also all been scaled, that means their intercepts are 0, so that’s three less parameters to estimate.</p>
@@ -321,18 +485,18 @@ dbl (13): siteno, pathdist, pathdistcoded, pathdistsqr, geneticdist, numbste...
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> rstan<span class="sc">::</span><span class="fu">summary</span>(spartina_sem_fit)<span class="sc">$</span>summary</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>s[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="fu">c</span>(<span class="st">"Rhat"</span>, <span class="st">"n_eff"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>                        Rhat      n_eff
-log_pc              1.040551 159.693118
-log_ps              2.602240   2.561626
-log_pi              1.040764 147.434859
-log_sigma_clonediam 1.096906  25.436741
-log_sigma_numbstems 1.846945   2.874124</code></pre>
+<pre><code>                        Rhat     n_eff
+log_pc              1.198714 13.588766
+log_ps              1.119684 32.993956
+log_pi              1.820527  5.758378
+log_sigma_clonediam 2.501479  2.445147
+log_sigma_numbstems 1.090503 48.974743</code></pre>
 </div>
 </div>
 <p>Latent variable models can be hard to sample - especially with FLAT PRIORS. That’s right, we wanna wrap this baby up in priors!</p>
 </section>
-<section id="ok-tell-us-how-to-put-a-prior-in-allready" class="level2">
-<h2 class="anchored" data-anchor-id="ok-tell-us-how-to-put-a-prior-in-allready">OK, TELL US HOW TO PUT A PRIOR IN ALLREADY</h2>
+<section id="ok-tell-us-how-to-put-a-prior-in-allready" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="ok-tell-us-how-to-put-a-prior-in-allready"><span class="header-section-number">10.3</span> OK, TELL US HOW TO PUT A PRIOR IN ALLREADY</h2>
 <p>There’s a nice little github issue on <a href="https://github.com/kaskr/tmbstan/issues/29">how to put a prior into an RTMB object</a> - basically, subtract a prior of the parameter from the nll. But, given the <code>%~%</code> notation we’ve been using, there’s an even slicker way to do that - define each parameter’s prior in a block of the model. For example</p>
 <pre><code>  log_pc %~% dnorm(0, 1)
   log_ps %~% dnorm(0, 1)</code></pre>
@@ -428,23 +592,29 @@ log_sigma_numbstems 1.846945   2.874124</code></pre>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>s[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="fu">c</span>(<span class="st">"Rhat"</span>, <span class="st">"n_eff"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                        Rhat    n_eff
-log_pc              1.011336 373.4795
-log_ps              1.009461 352.5714
-log_pi              1.006909 555.2179
-log_sigma_clonediam 1.016553 342.4680
-log_sigma_numbstems 1.005544 427.2356</code></pre>
+log_pc              1.007158 456.4018
+log_ps              1.010634 370.6339
+log_pi              1.009412 577.0117
+log_sigma_clonediam 1.009605 396.4127
+log_sigma_numbstems 1.014638 449.5415</code></pre>
 </div>
 </div>
 <p>Perfect? No.&nbsp;Some tuning obviously still needed - or run for longer. But far far faaaar better now that we have priors locking the whole thing down. Standardizing might be helpful. <a href="https://arxiv.org/abs/2301.08667">Gamma priors have also been shown to be helpful in SEMs</a>. That’s how they do in <a href="https://www.jstatsoft.org/article/view/v085i04">blavaan</a>. But that’s small potatoes.</p>
 </section>
-<section id="where-do-we-go.-from-here" class="level2">
-<h2 class="anchored" data-anchor-id="where-do-we-go.-from-here">Where Do We Go…. FROM HERE!!</h2>
+<section id="where-do-we-go.-from-here" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="where-do-we-go.-from-here"><span class="header-section-number">10.4</span> Where Do We Go…. FROM HERE!!</h2>
 <p>At this point, you can see the proof of concept, AND, incoporating what we’ve done before, you can see how you can build direct, indirect, and total effects into your model, simulation runs, and more. I’ll admit, doing full posterior simulations of novel scenarios on a Bayesian SEM with latent variables fit using RTMB and tmbstan will be…. challenging, but, by no means impossible, and the uncertainty propogation comes for free! So I encourage it!</p>
 <p>Happy hunting, and I hope to see some cool examples from y’all!</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-monnahanNoUturnSamplingFast2018" class="csl-entry" role="listitem">
+Monnahan, Cole C., and Kasper Kristensen. 2018. <span>“No-<span>U</span>-Turn Sampling for Fast <span>Bayesian</span> Inference in <span>ADMB</span> and <span>TMB</span>: <span>Introducing</span> the Adnuts and Tmbstan <span>R</span> Packages.”</span> <em>PLOS ONE</em> 13 (5): e0197954. <a href="https://doi.org/10.1371/journal.pone.0197954">https://doi.org/10.1371/journal.pone.0197954</a>.
+</div>
+</div>
 </section>
 
-</main>
-<!-- /main column -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -845,6 +1015,15 @@ log_sigma_numbstems 1.005544 427.2356</code></pre>
     }
   });
   </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./sem_with_latent.html" class="pagination-link" aria-label="Full SEM with Latent Variables in RTMB">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Full SEM with Latent Variables in RTMB</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
 </div> <!-- /content -->
 
 

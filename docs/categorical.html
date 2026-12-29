@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Categorical Values in Analyses with RTMB</title>
+<title>3&nbsp; Categorical Values in Analyses with RTMB – Structural Equation Modeling with RTMB</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -58,18 +58,53 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="categorical_files/libs/clipboard/clipboard.min.js"></script>
-<script src="categorical_files/libs/quarto-html/quarto.js" type="module"></script>
-<script src="categorical_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="categorical_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
-<script src="categorical_files/libs/quarto-html/popper.min.js"></script>
-<script src="categorical_files/libs/quarto-html/tippy.umd.min.js"></script>
-<script src="categorical_files/libs/quarto-html/anchor.min.js"></script>
-<link href="categorical_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="categorical_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="categorical_files/libs/bootstrap/bootstrap.min.js"></script>
-<link href="categorical_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="categorical_files/libs/bootstrap/bootstrap-d6a003b94517c951b2d65075d42fb01b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./sem.html" rel="next">
+<link href="./linreg_rtmb.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -103,15 +138,125 @@ window.Quarto = {
 
 </head>
 
-<body class="fullcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
-<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./categorical.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Categorical Values in Analyses with RTMB</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Structural Equation Modeling with RTMB</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Intro</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./linreg_rtmb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Exploring RTMB with Palmer Penguins: Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./categorical.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Categorical Values in Analyses with RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Piecewise Structural Equation Modeling in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem_fit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Assesing Whole Model Fit for SEMs in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem_predict.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Counterfactual Prediction and Simulation with SEMs in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Latent Variables with RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./correlated_error.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Correlated Errors, SEM, Instrumental Variables, and RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem_with_latent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Full SEM with Latent Variables in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bayesian_sem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Full Luxury Bayesian SEM with RTMB and tmbstan</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#categorical-predictors" id="toc-categorical-predictors" class="nav-link active" data-scroll-target="#categorical-predictors"><span class="header-section-number">3.1</span> Categorical Predictors</a></li>
+  <li><a href="#random-effects" id="toc-random-effects" class="nav-link" data-scroll-target="#random-effects"><span class="header-section-number">3.2</span> Random Effects</a></li>
+  <li><a href="#separate-slopes" id="toc-separate-slopes" class="nav-link" data-scroll-target="#separate-slopes"><span class="header-section-number">3.3</span> Separate Slopes</a></li>
+  <li><a href="#well-that-was-wild.-why-did-i-do-this" id="toc-well-that-was-wild.-why-did-i-do-this" class="nav-link" data-scroll-target="#well-that-was-wild.-why-did-i-do-this"><span class="header-section-number">3.4</span> Well that was wild. Why did I do this?</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Categorical Values in Analyses with RTMB</h1>
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Categorical Values in Analyses with RTMB</span></h1>
 </div>
 
 
@@ -139,8 +284,8 @@ window.Quarto = {
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>penguins_clean <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(penguins) <span class="co"># get rid of NAs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="categorical-predictors" class="level2">
-<h2 class="anchored" data-anchor-id="categorical-predictors">Categorical Predictors</h2>
+<section id="categorical-predictors" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="categorical-predictors"><span class="header-section-number">3.1</span> Categorical Predictors</h2>
 <p>So, let’s consider a model where <code>body_mass ~ species</code>. Simple enough! The answer to what we’re gonna do lies in one version of the model.</p>
 <p><span class="math display">\[\hat{y_{ij}} = \mu_{j}\]</span> <span class="math display">\[y_{ij} \sim \mathcal{N}(\hat{y_{ij}}, \sigma)\]</span> Where i is individual i in species j and <span class="math inline">\(\mu_{j}\)</span> is the mean mass of species j. It’s an index! We have three species, so j is 1, 2, or 3! Which we can generate by using factors.</p>
 <div class="cell">
@@ -247,8 +392,8 @@ window.Quarto = {
 </div>
 <p>Bazinga!</p>
 </section>
-<section id="random-effects" class="level2">
-<h2 class="anchored" data-anchor-id="random-effects">Random Effects</h2>
+<section id="random-effects" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="random-effects"><span class="header-section-number">3.2</span> Random Effects</h2>
 <p>While I don’t love 3 as a number of groups for random effects, it’s enough! We can try it! So, first, what’s the model, as, our model should translate directly into our objective function. Let’s do something simple for <code>body_mass</code></p>
 <p><span class="math display">\[\hat{y_{ij}} = \mu_{j}\]</span> <span class="math display">\[\mu_{j} \sim \mathcal{N}(\mu, \sigma_{species})\]</span> <span class="math display">\[y_{ij} \sim \mathcal{N}(\hat{y_{ij}}, \sigma)\]</span> Here where <span class="math inline">\(\mu\)</span> is the some penguin-level grand mean, and each species mean is drawn from a normal distribution around it. This means that our objective function will have to have a few new parameters - the grand mean and a log sigma for species - and a part where we specify that mean mass is drawn from a normal distribution.</p>
 <p>Yes, you could code this as deviation from the grand mean to make your random effects comparable to, say, <a href="https://cran.r-project.org/web/packages/lme4/index.html">lme4</a> output of <code>ranef()</code>, but, if all we’re interested in is looking at the species-level effects, not just the “fixed” effects (I know, that’s a loaded term with a lot of complexity, especially for Ecologists). So, you could code it as deviation, or even have <code>mass_hat</code> be a sum of the fixed effect grand mean and the random effect deviation. Lots of flexibility! Or rope to hang yourself with? You decide! And, remember, some choices can greatly improve model convergence and speed over others. But for the moment…</p>
@@ -348,8 +493,8 @@ Gentoo       5089.839</code></pre>
 </div>
 <p>Not bad! Now, we would need ot do the cleanup work to get the values assigned to a species and such, but, we’re doing good!</p>
 </section>
-<section id="separate-slopes" class="level2">
-<h2 class="anchored" data-anchor-id="separate-slopes">Separate Slopes</h2>
+<section id="separate-slopes" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="separate-slopes"><span class="header-section-number">3.3</span> Separate Slopes</h2>
 <p>OK, we’ve looked at means a lot. Let’s finish up with separate lines for separate species. Last time we looked at a simple linear regression and how body mass predicts bill length. Using our indexing logic above, the only change we would need to make to that model is to add in a species specific slope and intercept - so, change our initial parameters from single variables to vectors, and do some indexing in the function.</p>
 <p>So, here is the original linear regression:</p>
 <div class="cell">
@@ -453,13 +598,14 @@ Gentoo       5089.839</code></pre>
 </div>
 </div>
 </section>
-<section id="well-that-was-wild.-why-did-i-do-this" class="level2">
-<h2 class="anchored" data-anchor-id="well-that-was-wild.-why-did-i-do-this">Well that was wild. Why did I do this?</h2>
+<section id="well-that-was-wild.-why-did-i-do-this" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="well-that-was-wild.-why-did-i-do-this"><span class="header-section-number">3.4</span> Well that was wild. Why did I do this?</h2>
 <p>Again, for simple standard stuff, meh. For more complex models, this can get you in the guts. Heck, even for simple stuff, this can REALLY make you think about what you are doing and why. VERY useful. Particularly as a teaching tool.</p>
+
+
 </section>
 
-</main>
-<!-- /main column -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -860,6 +1006,18 @@ Gentoo       5089.839</code></pre>
     }
   });
   </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./linreg_rtmb.html" class="pagination-link" aria-label="Exploring RTMB with Palmer Penguins: Linear Regression">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Exploring RTMB with Palmer Penguins: Linear Regression</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./sem.html" class="pagination-link" aria-label="Piecewise Structural Equation Modeling in RTMB">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Piecewise Structural Equation Modeling in RTMB</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 
 

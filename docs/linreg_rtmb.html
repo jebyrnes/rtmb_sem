@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Exploring RTMB with Palmer Penguins: Linear Regression</title>
+<title>2&nbsp; Exploring RTMB with Palmer Penguins: Linear Regression – Structural Equation Modeling with RTMB</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -78,18 +78,53 @@ div.csl-indent {
 }</style>
 
 
-<script src="linreg_rtmb_files/libs/clipboard/clipboard.min.js"></script>
-<script src="linreg_rtmb_files/libs/quarto-html/quarto.js" type="module"></script>
-<script src="linreg_rtmb_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="linreg_rtmb_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
-<script src="linreg_rtmb_files/libs/quarto-html/popper.min.js"></script>
-<script src="linreg_rtmb_files/libs/quarto-html/tippy.umd.min.js"></script>
-<script src="linreg_rtmb_files/libs/quarto-html/anchor.min.js"></script>
-<link href="linreg_rtmb_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="linreg_rtmb_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="linreg_rtmb_files/libs/bootstrap/bootstrap.min.js"></script>
-<link href="linreg_rtmb_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="linreg_rtmb_files/libs/bootstrap/bootstrap-d6a003b94517c951b2d65075d42fb01b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./categorical.html" rel="next">
+<link href="./index.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -123,36 +158,135 @@ window.Quarto = {
 
 </head>
 
-<body class="quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
-<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-  <nav id="TOC" role="doc-toc" class="toc-active">
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./linreg_rtmb.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Exploring RTMB with Palmer Penguins: Linear Regression</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Structural Equation Modeling with RTMB</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Intro</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./linreg_rtmb.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Exploring RTMB with Palmer Penguins: Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./categorical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Categorical Values in Analyses with RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Piecewise Structural Equation Modeling in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem_fit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Assesing Whole Model Fit for SEMs in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem_predict.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Counterfactual Prediction and Simulation with SEMs in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Latent Variables with RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./correlated_error.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Correlated Errors, SEM, Instrumental Variables, and RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem_with_latent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Full SEM with Latent Variables in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bayesian_sem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Full Luxury Bayesian SEM with RTMB and tmbstan</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#a-simple-linear-regression-model" id="toc-a-simple-linear-regression-model" class="nav-link active" data-scroll-target="#a-simple-linear-regression-model">A Simple Linear Regression model</a></li>
-  <li><a href="#regression-output" id="toc-regression-output" class="nav-link" data-scroll-target="#regression-output">Regression Output</a></li>
-  <li><a href="#model-checking" id="toc-model-checking" class="nav-link" data-scroll-target="#model-checking">Model checking</a></li>
-  <li><a href="#plot-model-fit-and-fit-interval" id="toc-plot-model-fit-and-fit-interval" class="nav-link" data-scroll-target="#plot-model-fit-and-fit-interval">Plot Model Fit and Fit Interval</a></li>
-  <li><a href="#plot-model-fit-and-prediction-interval" id="toc-plot-model-fit-and-prediction-interval" class="nav-link" data-scroll-target="#plot-model-fit-and-prediction-interval">Plot Model Fit and Prediction Interval</a></li>
-  <li><a href="#wait-but-what-if-i-wanted-to-get-fit-intervals-via-simulation" id="toc-wait-but-what-if-i-wanted-to-get-fit-intervals-via-simulation" class="nav-link" data-scroll-target="#wait-but-what-if-i-wanted-to-get-fit-intervals-via-simulation">Wait, but what if I wanted to get fit intervals via simulation?</a></li>
-  <li><a href="#plot-new-data-counterfactuals" id="toc-plot-new-data-counterfactuals" class="nav-link" data-scroll-target="#plot-new-data-counterfactuals">Plot New Data (counterfactuals!)</a>
+  <li><a href="#a-simple-linear-regression-model" id="toc-a-simple-linear-regression-model" class="nav-link active" data-scroll-target="#a-simple-linear-regression-model"><span class="header-section-number">2.1</span> A Simple Linear Regression model</a></li>
+  <li><a href="#regression-output" id="toc-regression-output" class="nav-link" data-scroll-target="#regression-output"><span class="header-section-number">2.2</span> Regression Output</a></li>
+  <li><a href="#model-checking" id="toc-model-checking" class="nav-link" data-scroll-target="#model-checking"><span class="header-section-number">2.3</span> Model checking</a></li>
+  <li><a href="#plot-model-fit-and-fit-interval" id="toc-plot-model-fit-and-fit-interval" class="nav-link" data-scroll-target="#plot-model-fit-and-fit-interval"><span class="header-section-number">2.4</span> Plot Model Fit and Fit Interval</a></li>
+  <li><a href="#plot-model-fit-and-prediction-interval" id="toc-plot-model-fit-and-prediction-interval" class="nav-link" data-scroll-target="#plot-model-fit-and-prediction-interval"><span class="header-section-number">2.5</span> Plot Model Fit and Prediction Interval</a></li>
+  <li><a href="#wait-but-what-if-i-wanted-to-get-fit-intervals-via-simulation" id="toc-wait-but-what-if-i-wanted-to-get-fit-intervals-via-simulation" class="nav-link" data-scroll-target="#wait-but-what-if-i-wanted-to-get-fit-intervals-via-simulation"><span class="header-section-number">2.6</span> Wait, but what if I wanted to get fit intervals via simulation?</a></li>
+  <li><a href="#plot-new-data-counterfactuals" id="toc-plot-new-data-counterfactuals" class="nav-link" data-scroll-target="#plot-new-data-counterfactuals"><span class="header-section-number">2.7</span> Plot New Data (counterfactuals!)</a>
   <ul class="collapse">
-  <li><a href="#a-function-for-new-values" id="toc-a-function-for-new-values" class="nav-link" data-scroll-target="#a-function-for-new-values">A Function for new values</a></li>
-  <li><a href="#fitting-the-first-time---now-with-data" id="toc-fitting-the-first-time---now-with-data" class="nav-link" data-scroll-target="#fitting-the-first-time---now-with-data">Fitting the first time - now with data!</a></li>
-  <li><a href="#predictions-using-our-hessian-without-no-aggression" id="toc-predictions-using-our-hessian-without-no-aggression" class="nav-link" data-scroll-target="#predictions-using-our-hessian-without-no-aggression">Predictions using our Hessian without no aggression</a></li>
+  <li><a href="#a-function-for-new-values" id="toc-a-function-for-new-values" class="nav-link" data-scroll-target="#a-function-for-new-values"><span class="header-section-number">2.7.1</span> A Function for new values</a></li>
+  <li><a href="#fitting-the-first-time---now-with-data" id="toc-fitting-the-first-time---now-with-data" class="nav-link" data-scroll-target="#fitting-the-first-time---now-with-data"><span class="header-section-number">2.7.2</span> Fitting the first time - now with data!</a></li>
+  <li><a href="#predictions-using-our-hessian-without-no-aggression" id="toc-predictions-using-our-hessian-without-no-aggression" class="nav-link" data-scroll-target="#predictions-using-our-hessian-without-no-aggression"><span class="header-section-number">2.7.3</span> Predictions using our Hessian without no aggression</a></li>
   </ul></li>
-  <li><a href="#well-that-was-wild.-why-did-i-do-this" id="toc-well-that-was-wild.-why-did-i-do-this" class="nav-link" data-scroll-target="#well-that-was-wild.-why-did-i-do-this">Well that was wild. Why did I do this?</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#well-that-was-wild.-why-did-i-do-this" id="toc-well-that-was-wild.-why-did-i-do-this" class="nav-link" data-scroll-target="#well-that-was-wild.-why-did-i-do-this"><span class="header-section-number">2.8</span> Well that was wild. Why did I do this?</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">2.9</span> References</a></li>
   </ul>
 </nav>
-</div>
+    </div>
+<!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Exploring RTMB with Palmer Penguins: Linear Regression</h1>
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Exploring RTMB with Palmer Penguins: Linear Regression</span></h1>
 </div>
 
 
@@ -172,8 +306,8 @@ window.Quarto = {
 <p>I was deeply intrigued to see <a href="https://onlinelibrary.wiley.com/doi/10.1002/ece3.74572"><span class="citation" data-cites="RTMB">Kristensen et al. (<span>2026</span>)</span></a> in Ecology and Evolution the other day. With a title like <em>RTMB: An R Package for Fitting Latent Variable Models With Template Model Builder</em> how could I not be intrigued? Latent variables and possibility of SEM? Check! TMB? Well, I’m a regular user of <a href="https://cran.r-project.org/web/packages/glmmTMB/index.html">glmmTMB</a> and <a href="https://sdmtmb.github.io/sdmTMB/">sdmTMB</a> - the later of which has just moved over to using RTMB at its core. So, what indeed is RTMB and how does it work?</p>
 <p>At its core, RTMB is a way to use TMB and it’s AD “machinery” without having to code in C++ and compile your model. Seems great! You make an objective function - kinda just like you did if you are using <code>optim()</code> or <code>nlminb()</code> and then use <code>MakeADFun()</code> to wrap it all up so that it can be fed to one of those optimizers to fit.</p>
 <p>There are a few other things you want to do inside of the function. Use <code>getAll()</code> so you don’t have to do a lot of typing with a <code>$</code>. Flag the observed variable using <code>OBS()</code>. Use <code>REPORT()</code> to get an object you want to see after fitting without uncertainty. Use <code>ADREPORT()</code> to get a derived quantity for which you DO want to get some uncertainty. There are other bits and pieces, but, let’s look at this in context using <code>palmerpenguins</code>. Or, now that its in base R, <code>penguins</code> - haha!</p>
-<section id="a-simple-linear-regression-model" class="level2">
-<h2 class="anchored" data-anchor-id="a-simple-linear-regression-model">A Simple Linear Regression model</h2>
+<section id="a-simple-linear-regression-model" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="a-simple-linear-regression-model"><span class="header-section-number">2.1</span> A Simple Linear Regression model</h2>
 <p>Let’s start by loading in our data and, for the moment, getting rid of NAs.</p>
 <div class="cell" data-messages="false">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(RTMB)</span>
@@ -240,8 +374,8 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>linreg_out <span class="ot">&lt;-</span> <span class="fu">do.call</span>(<span class="st">"optim"</span>, linreg_obj)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="regression-output" class="level2">
-<h2 class="anchored" data-anchor-id="regression-output">Regression Output</h2>
+<section id="regression-output" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="regression-output"><span class="header-section-number">2.2</span> Regression Output</h2>
 <p>OK, you wanna see the output? The big thing is that, it’s actually out object - not the fit from optim - that has all of the info in it. So, let’s see what we have! Note, I’m using some row notation, as otherwise, we get ALL of the fitted values and their SE as well.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># note this is obj and not out</span></span>
@@ -285,8 +419,8 @@ logsigma         3.484112e-08   -1.474645e-11  1.501499e-03</code></pre>
 </div>
 </div>
 </section>
-<section id="model-checking" class="level2">
-<h2 class="anchored" data-anchor-id="model-checking">Model checking</h2>
+<section id="model-checking" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="model-checking"><span class="header-section-number">2.3</span> Model checking</h2>
 <p>First, did our model do a good job?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">checkConsistency</span>(linreg_obj)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -296,12 +430,12 @@ logsigma         3.484112e-08   -1.474645e-11  1.501499e-03</code></pre>
    27.150733601     0.004003285     1.484095254 
 
 Test correct simulation (p.value):
-[1] 0.747988
-Simulation appears to be correct
+[1] 0.0486963
+Simulation does *not* appear to be correct !!!
 
 Estimated parameter bias:
       intercept body_mass_slope        logsigma 
-   1.183751e-01   -2.520478e-05    2.328150e-03 </code></pre>
+  -2.015008e-01    4.674854e-05   -9.581800e-03 </code></pre>
 </div>
 </div>
 <p>What about model assumptions? To look at that, we want residuals, which we get via <code>oneStepPredict()</code>.</p>
@@ -360,8 +494,8 @@ Estimated parameter bias:
 </div>
 <p>We could get fancy and throw this into ggplot2 and color by species, or all manner of other things. The world is our oyster.</p>
 </section>
-<section id="plot-model-fit-and-fit-interval" class="level2">
-<h2 class="anchored" data-anchor-id="plot-model-fit-and-fit-interval">Plot Model Fit and Fit Interval</h2>
+<section id="plot-model-fit-and-fit-interval" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="plot-model-fit-and-fit-interval"><span class="header-section-number">2.4</span> Plot Model Fit and Fit Interval</h2>
 <p>What’s nice about this is that we can plot our data and our fit quite easily given what we have generated. We can do this using the outputs of fits from our <code>ADREPORT()</code> values of fitted values.</p>
 <p>We know that <code>summary(linreg_coefs)</code> will give us our coefficients and fitted values. So, we can just remove the first four rows (intercept, slope, logsima, and sigma), and then use the estimate and SE to generate CIS.</p>
 <div class="cell">
@@ -409,8 +543,8 @@ Estimated parameter bias:
 </div>
 <p>Yes, you can do this in ggplot2, but, I’m feeling saucy and using base.</p>
 </section>
-<section id="plot-model-fit-and-prediction-interval" class="level2">
-<h2 class="anchored" data-anchor-id="plot-model-fit-and-prediction-interval">Plot Model Fit and Prediction Interval</h2>
+<section id="plot-model-fit-and-prediction-interval" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="plot-model-fit-and-prediction-interval"><span class="header-section-number">2.5</span> Plot Model Fit and Prediction Interval</h2>
 <p>What if we want to look at the interval for new predictions. This is harder, and can depend a lot on some details of the probability distributions we’re dealing with. So, what about <strong>simulation</strong>?</p>
 <p><code>linreg_obj$simulate()</code> will give us new simulated points for each pointwise prediction. This can be really useful if we replicate it, as it can give us means, CIs, and even let us do things like quantile residuals for DHARMA plots. Here, let’s use it as above to get means and PIs.</p>
 <p>Fist, the simulated values. I’ll use <code>replicate()</code>. Note, we also have to draw out a variable. That’s right - we could have simulated out a LOT of things based on <code>OBS()</code> and <code>REPORT()</code>.</p>
@@ -451,12 +585,12 @@ Estimated parameter bias:
 <pre><code># A tibble: 6 × 5
   body_mass bill_len_fit bill_len_raw lower_pi upper_pi
       &lt;int&gt;        &lt;dbl&gt;        &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
-1      2700         38.0         46.9     29.4     46.4
-2      2850         38.6         36.5     29.8     47.5
-3      2850         38.6         36.4     30.2     47.1
-4      2900         38.8         34.5     30.1     47.4
-5      2900         38.8         33.1     30.3     47.4
-6      2900         38.8         38.6     30.1     47.6</code></pre>
+1      2700         38.0         46.9     29.4     46.0
+2      2850         38.6         36.5     30.6     46.5
+3      2850         38.6         36.4     29.8     47.1
+4      2900         38.8         34.5     30.0     47.1
+5      2900         38.8         33.1     29.5     46.9
+6      2900         38.8         38.6     30.0     47.6</code></pre>
 </div>
 </div>
 <p>Fantastic. Now the plot</p>
@@ -536,13 +670,13 @@ Estimated parameter bias:
 </div>
 <p>Note, both of these have problems. Why? SPECIES!</p>
 </section>
-<section id="wait-but-what-if-i-wanted-to-get-fit-intervals-via-simulation" class="level2">
-<h2 class="anchored" data-anchor-id="wait-but-what-if-i-wanted-to-get-fit-intervals-via-simulation">Wait, but what if I wanted to get fit intervals via simulation?</h2>
+<section id="wait-but-what-if-i-wanted-to-get-fit-intervals-via-simulation" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="wait-but-what-if-i-wanted-to-get-fit-intervals-via-simulation"><span class="header-section-number">2.6</span> Wait, but what if I wanted to get fit intervals via simulation?</h2>
 <p>You can! You would use exactly the code above. The difference is that, in your model, you would need to include a line that is <code>REPORT(bill_len_hat)</code> so that, when you simulate, it comes out as well. That’s it! Then just use <code>bill_len_hat</code> in the above code for prediction intervals instead of <code>bill_len</code>. Oh, and you should probably change any variable name with <code>pi*</code> in it to <code>ci*</code>!</p>
 <p>Why might you want to do this other than simulation is cool? Well, **NOTE: The PIs above did not incorporate fit error - they do not incorporate the CI of sigma as well - but, if you <code>REPORT(sigma)</code> you can get uncertainty there, and then use make draws of noise to add to simulated hat values. Gelman and Hill cover this a bit in their classic book and it’s accompanying <code>arm</code> package with its <code>sim()</code> function. Worth looking up, and long one of my biggest kvetches about <code>simulate()</code> (I even got shirty about it and started to write a package <a href="https://github.com/jebyrnes/sinterval">sinterval</a> that was meant to produce results much like <a href="https://mjskay.github.io/tidybayes/">tidybayes</a> but, well, there are only so many hours in a day!)</p>
 </section>
-<section id="plot-new-data-counterfactuals" class="level2">
-<h2 class="anchored" data-anchor-id="plot-new-data-counterfactuals">Plot New Data (counterfactuals!)</h2>
+<section id="plot-new-data-counterfactuals" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="plot-new-data-counterfactuals"><span class="header-section-number">2.7</span> Plot New Data (counterfactuals!)</h2>
 <p>What if we want to use our fit model to do wholly different predictions on new values? We’re used to fitting a model and then using a function with a new data frame of our choice to generate new values. It’s not quite as simple here - although you can write a function to do something like that.</p>
 <p>The short version is</p>
 <ol type="1">
@@ -550,8 +684,8 @@ Estimated parameter bias:
 <li><p>New rows will merely have NA values for the response variable - which we will then exclude at key points.</p></li>
 <li><p>We can use the Hessian from the initial fit model for use with new values to avoid refitting.</p></li>
 </ol>
-<section id="a-function-for-new-values" class="level3">
-<h3 class="anchored" data-anchor-id="a-function-for-new-values">A Function for new values</h3>
+<section id="a-function-for-new-values" class="level3" data-number="2.7.1">
+<h3 data-number="2.7.1" class="anchored" data-anchor-id="a-function-for-new-values"><span class="header-section-number">2.7.1</span> A Function for new values</h3>
 <p>Let’s start by re-writing the objective function. We will now include a data argument. We will also check the data to see what values are new, what are observed, and use that information moving forward for our likelihood and for reporting. Note, I’m also going to introduce the <code>%~%</code> syntax for probability distributions. It matches other probailistic programing languages, and allows you to stop thinking about remembering log=TRUE and -1* and all that. We will also use it for random effects, latent variables, and other things - so, best to start working with it now.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>linreg_p <span class="ot">&lt;-</span> <span class="cf">function</span>(p, data){</span>
@@ -581,8 +715,8 @@ Estimated parameter bias:
 </div>
 <p>Not super different, no?</p>
 </section>
-<section id="fitting-the-first-time---now-with-data" class="level3">
-<h3 class="anchored" data-anchor-id="fitting-the-first-time---now-with-data">Fitting the first time - now with data!</h3>
+<section id="fitting-the-first-time---now-with-data" class="level3" data-number="2.7.2">
+<h3 data-number="2.7.2" class="anchored" data-anchor-id="fitting-the-first-time---now-with-data"><span class="header-section-number">2.7.2</span> Fitting the first time - now with data!</h3>
 <p>OK, we need to fit our model. We need to add the data to the call to <code>MakeADFun()</code> for fitting the model. Looking at the helpfile for <code>MakeADFun()</code> we see that the first argument is a function - our objective function! The second argument is the parameters, which is feeds to the function. So, we need a function to… make a function! In the docs for RTMB, they have a nice little one called <code>cmb()</code> which I implement here. But, I dunno, maybe the authors want to add a data argument to <code>MakeADFun()</code>?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>cmb <span class="ot">&lt;-</span> <span class="cf">function</span>(f, d) <span class="cf">function</span>(p) <span class="fu">f</span>(p, d)</span>
@@ -630,8 +764,8 @@ Maximum gradient component: 0.07012756 </code></pre>
 </div>
 </div>
 </section>
-<section id="predictions-using-our-hessian-without-no-aggression" class="level3">
-<h3 class="anchored" data-anchor-id="predictions-using-our-hessian-without-no-aggression">Predictions using our Hessian without no aggression</h3>
+<section id="predictions-using-our-hessian-without-no-aggression" class="level3" data-number="2.7.3">
+<h3 data-number="2.7.3" class="anchored" data-anchor-id="predictions-using-our-hessian-without-no-aggression"><span class="header-section-number">2.7.3</span> Predictions using our Hessian without no aggression</h3>
 <p><img src="hessian.png" class="img-fluid"></p>
 <p>Sorry, I could not resist.</p>
 <p>For those unfamiliar (and many applied scientists are), the Hessian matrix of a model fit is the square matrix of second-order partial derivatives of the log-likelihood with respect to the parameters. Inverting it gives us an estimate of the covariance matrix, and it is used for much more. Basically, we can think of it as the raw information about our fit model, and using it will allow us to generate the CIs and PIs on our new predictions.</p>
@@ -730,8 +864,8 @@ Maximum gradient component: 0.07012756 </code></pre>
 <p>Yup, right on the prediction line, as they should be, with the correct CI. So, you could wrap the workflow above in a function, for example, and use it to generate a fit curve that is more complex for plotting. You could also use <code>simualte()</code> from the model if you wanted to get draws of new predicted values and knock yourself out there as well - and if you reported the hat values and sigma, you can even get the full prediction interval. The sky is the limit.</p>
 </section>
 </section>
-<section id="well-that-was-wild.-why-did-i-do-this" class="level2">
-<h2 class="anchored" data-anchor-id="well-that-was-wild.-why-did-i-do-this">Well that was wild. Why did I do this?</h2>
+<section id="well-that-was-wild.-why-did-i-do-this" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="well-that-was-wild.-why-did-i-do-this"><span class="header-section-number">2.8</span> Well that was wild. Why did I do this?</h2>
 That was A LOT. If you want to fit a simple linear regression, should you use this framework? NO! Come on. We have lives to live, dinner to cook, cats to pet.
 <center>
 <div class="quarto-figure quarto-figure-center">
@@ -745,17 +879,18 @@ That was A LOT. If you want to fit a simple linear regression, should you use th
 <p>It’s also not escaped my attention that this is a nice halfway house to going Bayesian. You can roll this into Stan with <a href="https://github.com/kaskr/tmbstan">tmbstan</a> - <a href="https://kaskr.r-universe.dev/articles/tmbstan/tmbstan.html">see here for how to do it</a>. Or, the coding here is not too too different from <a href="https://github.com/rmcelreath/rethinking">rethinking</a> which is a gateway into full blown <a href="https://mc-stan.org/">Stan</a>.</p>
 <p>The biggest thing, you have a LOT of latitude. So don’t dream it. Be it.</p>
 </section>
-<section id="references" class="level2 unnumbered">
+<section id="references" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="references"><span class="header-section-number">2.9</span> References</h2>
 
 
-</section>
-
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-RTMB" class="csl-entry" role="listitem">
 Kristensen, Kasper, Anders Nielsen, Christoffer Moesgaard Albertsen, Casper Willestofte Berg, and Vanessa Trijoulet. 2026. <span>“RTMB: An r Package for Fitting Latent Variable Models with Template Model Builder.”</span> <em>Ecology and Evolution</em> 16 (11): e74572. https://doi.org/<a href="https://doi.org/10.1002/ece3.74572">https://doi.org/10.1002/ece3.74572</a>.
 </div>
-</div></section></div></main>
-<!-- /main column -->
+</div>
+</section>
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -1156,6 +1291,18 @@ Kristensen, Kasper, Anders Nielsen, Christoffer Moesgaard Albertsen, Casper Will
     }
   });
   </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./index.html" class="pagination-link" aria-label="Intro">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Intro</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./categorical.html" class="pagination-link" aria-label="Categorical Values in Analyses with RTMB">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Categorical Values in Analyses with RTMB</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 
 

@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.8.25">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Piecewise Structural Equation Modeling in RTMB</title>
+<title>4&nbsp; Piecewise Structural Equation Modeling in RTMB – Structural Equation Modeling with RTMB</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -64,30 +58,179 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="sem_files/libs/clipboard/clipboard.min.js"></script>
-<script src="sem_files/libs/quarto-html/quarto.js" type="module"></script>
-<script src="sem_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="sem_files/libs/quarto-html/popper.min.js"></script>
-<script src="sem_files/libs/quarto-html/tippy.umd.min.js"></script>
-<script src="sem_files/libs/quarto-html/anchor.min.js"></script>
-<link href="sem_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="sem_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="sem_files/libs/bootstrap/bootstrap.min.js"></script>
-<link href="sem_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="sem_files/libs/bootstrap/bootstrap-917079515d91bccb85b543faf8aa8bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./sem_fit.html" rel="next">
+<link href="./categorical.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
 
 
 </head>
 
-<body class="fullcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
-<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./sem.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Piecewise Structural Equation Modeling in RTMB</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Structural Equation Modeling with RTMB</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Intro</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./linreg_rtmb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Exploring RTMB with Palmer Penguins: Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./categorical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Categorical Values in Analyses with RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Piecewise Structural Equation Modeling in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem_fit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Assesing Whole Model Fit for SEMs in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem_predict.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Counterfactual Prediction and Simulation with SEMs in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Latent Variables with RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./correlated_error.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Correlated Errors, SEM, Instrumental Variables, and RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem_with_latent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Full SEM with Latent Variables in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bayesian_sem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Full Luxury Bayesian SEM with RTMB and tmbstan</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#data-and-model" id="toc-data-and-model" class="nav-link active" data-scroll-target="#data-and-model"><span class="header-section-number">4.1</span> Data and Model</a></li>
+  <li><a href="#our-first-model" id="toc-our-first-model" class="nav-link" data-scroll-target="#our-first-model"><span class="header-section-number">4.2</span> Our First Model</a></li>
+  <li><a href="#fit-and-assumption-checks" id="toc-fit-and-assumption-checks" class="nav-link" data-scroll-target="#fit-and-assumption-checks"><span class="header-section-number">4.3</span> Fit and Assumption Checks</a></li>
+  <li><a href="#coefficients" id="toc-coefficients" class="nav-link" data-scroll-target="#coefficients"><span class="header-section-number">4.4</span> Coefficients</a></li>
+  <li><a href="#direct-indirect-and-total-effects" id="toc-direct-indirect-and-total-effects" class="nav-link" data-scroll-target="#direct-indirect-and-total-effects"><span class="header-section-number">4.5</span> Direct, Indirect, and Total Effects</a></li>
+  <li><a href="#what-is-new-here-why-should-i-do-this" id="toc-what-is-new-here-why-should-i-do-this" class="nav-link" data-scroll-target="#what-is-new-here-why-should-i-do-this"><span class="header-section-number">4.6</span> What is New Here? Why Should I Do This?</a></li>
+  <li><a href="#the-road-forward" id="toc-the-road-forward" class="nav-link" data-scroll-target="#the-road-forward"><span class="header-section-number">4.7</span> The Road Forward</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Piecewise Structural Equation Modeling in RTMB</h1>
+<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Piecewise Structural Equation Modeling in RTMB</span></h1>
 </div>
 
 
@@ -105,8 +248,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>OK. After thinking about Latent Variables the other day and hinting that I was going to get into SEM, lets, well, get into SEM! But with observed variables only at first so that we can demonstrate some simple concepts of how to work with SEM.</p>
-<section id="data-and-model" class="level2">
-<h2 class="anchored" data-anchor-id="data-and-model">Data and Model</h2>
+<section id="data-and-model" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="data-and-model"><span class="header-section-number">4.1</span> Data and Model</h2>
 <p>We’re going to use the classic <a href="https://esajournals.onlinelibrary.wiley.com/doi/full/10.1890/07-0836.1">Keeley dataset</a> that Jim Grace uses in <a href="https://www.amazon.com/Structural-Equation-Modeling-Natural-Systems/dp/0521546532">his book</a> and I use a lot for teaching. It’s in the <a href="https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12512">piecewiseSEM</a> package by <a href="https://jonlefcheck.net/">Jon Lefcheck</a> which we’re kinda re-implementing in RTMB here.</p>
 <p>Just as an aside, if you have things that are alreacy covered by <code>piecewiseSEM</code>, you might want to just use that, as it’s robust and stress-tested. And, as you’ll see, it automates many things that will be, shall we say, a pain in the butt for working with RTMB. So, buyer beware.</p>
 <p>The Keeley data is great as it covered multiple variables regarding how fire severity in Southern Californian coastal hills and mountains. Check out <a href="https://aterui.github.io/biostats/piecewise-sem.html">this fun tutorial</a> on using it in SEM.</p>
@@ -128,8 +271,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="our-first-model" class="level2">
-<h2 class="anchored" data-anchor-id="our-first-model">Our First Model</h2>
+<section id="our-first-model" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="our-first-model"><span class="header-section-number">4.2</span> Our First Model</h2>
 <p>We’re gonig to start with a simple well-worn model looking at species richness.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
@@ -227,8 +370,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="fit-and-assumption-checks" class="level2">
-<h2 class="anchored" data-anchor-id="fit-and-assumption-checks">Fit and Assumption Checks</h2>
+<section id="fit-and-assumption-checks" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="fit-and-assumption-checks"><span class="header-section-number">4.3</span> Fit and Assumption Checks</h2>
 <p>OK, let’ fit this wee beastie. Just like before, using <code>nlminb()</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>cmb <span class="ot">&lt;-</span> <span class="cf">function</span>(f, d) <span class="cf">function</span>(p) <span class="fu">f</span>(p, d)</span>
@@ -308,8 +451,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="coefficients" class="level2">
-<h2 class="anchored" data-anchor-id="coefficients">Coefficients</h2>
+<section id="coefficients" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="coefficients"><span class="header-section-number">4.4</span> Coefficients</h2>
 <p>By now, you should be feeling pretty comfortable. So, let’s see how well the coefficients match to what we get from fitting the two pieces separately:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sdreport</span>(keeley_firesev_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -345,8 +488,8 @@ Maximum gradient component: 0.002736626 </code></pre>
 </div>
 <p>Lovely! Now on to the fun stuff… Because, frankly, if you can stare at a coefficient table and tell me what a model means or answer questions about hypotheses, I worry about how big your brain is. Mine is not! I need to DO things.</p>
 </section>
-<section id="direct-indirect-and-total-effects" class="level2">
-<h2 class="anchored" data-anchor-id="direct-indirect-and-total-effects">Direct, Indirect, and Total Effects</h2>
+<section id="direct-indirect-and-total-effects" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="direct-indirect-and-total-effects"><span class="header-section-number">4.5</span> Direct, Indirect, and Total Effects</h2>
 <p>We now run into one of the more interesting questions of nonlinear SEM - what does it mean to calculate a direct or indirect effect. In linear SEMs, we can just multiple coefficients, or calculate standardized coefficients and multiply them - or just look at ’em. But it’s wonkier when we have a nonlinear effect. We need to See <a href="https://doi.org/10.1111/brv.70011">Coreria et al.&nbsp;2025</a> for a great guide. I’m here drawing on (Pearl 2014)[https://pubmed.ncbi.nlm.nih.gov/24885338/] for calculations. The core of evaluation of, say, a 1 unit change is the following. Let’s decompose the effect of fire severity on richness going from fire severity = 0 to fire severity = 1 (a 1 unit change). The following will just look like coefficients if you have all linear relationships, but for nonlinear relationships, it will produce much more meaningful results.</p>
 <ol type="1">
 <li><p><strong>Total Effect</strong>: Set fire severity = 0. Calculate cover. Then calculate richness based on fire severity and predicted cover. Repeat for fire severity = 1. Subtract one from the other. This is your total effect.</p></li>
@@ -500,18 +643,19 @@ Maximum gradient component: 0.002736626 </code></pre>
 </div>
 <p>This is perhaps one of the useful things yet. The direct effect is 3x stronger than the indirect. Indeed, there is a roughly 75% : 25% direct to indirect breakdown in terms of contribution to the total effect. This is <em>super</em> useful particularly when talking about the relative magnitude of different pathways.</p>
 </section>
-<section id="what-is-new-here-why-should-i-do-this" class="level2">
-<h2 class="anchored" data-anchor-id="what-is-new-here-why-should-i-do-this">What is New Here? Why Should I Do This?</h2>
+<section id="what-is-new-here-why-should-i-do-this" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="what-is-new-here-why-should-i-do-this"><span class="header-section-number">4.6</span> What is New Here? Why Should I Do This?</h2>
 <p>For practitioners of SEM, why should we do any of this? Well, if you have been using covariance-based SEM, with its assumptions of linearity and normality, and that’s good enough, don’t! Heck, <a href="https://lavaan.ugent.be">lavaan</a> even lets you have random intercepts now and has a few other tricks up its sleeve. So you might not need this. But….. you can see immediately how things like random slopes, truly multi-level SEMS might fit in very nicely here, even if gaussian and linear.</p>
 <p>For those who are interested in more nonlinear/non-gaussian SEMS, up to this point, you have likely been using <a href="https://jslefche.github.io/piecewiseSEM/">piecewiseSEM</a> - again, you might not need all of this. Except…… you can code anything in an RTMB model. It’s far more flexible in terms of error distribution, and though you have to implement things by hand, if you can dream it, you can include it. So, while this is a harder road to take, you can do a lot more in terms of more flexible systems models.</p>
 </section>
-<section id="the-road-forward" class="level2">
-<h2 class="anchored" data-anchor-id="the-road-forward">The Road Forward</h2>
+<section id="the-road-forward" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="the-road-forward"><span class="header-section-number">4.7</span> The Road Forward</h2>
 <p>I honestly thought I’d write one post on observed variable models and then go back to throw it all together for latents. But, I like that RTMB is fiddly enough that I’ve had to slow down here. Next up, I think I’ll cover assessing whole-model fit (a big goal in SEM) as that requires some rethinking of what you’re doing. Then a separate post on simulation and prediction, as it gets a wee bit trickier in terms of model structure, but, honestly, is kind of satisfying as the counterfactual world is your oyster. Then perhaps back to latents to bring it all together. I’ll ponder a good example for that if I can find one in the literature (or suggest your favorite below!)</p>
+
+
 </section>
 
-</main>
-<!-- /main column -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -912,6 +1056,18 @@ Maximum gradient component: 0.002736626 </code></pre>
     }
   });
   </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./categorical.html" class="pagination-link" aria-label="Categorical Values in Analyses with RTMB">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Categorical Values in Analyses with RTMB</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./sem_fit.html" class="pagination-link" aria-label="Assesing Whole Model Fit for SEMs in RTMB">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Assesing Whole Model Fit for SEMs in RTMB</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 
 

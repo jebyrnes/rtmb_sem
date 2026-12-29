@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Full SEM with Latent Variables in RTMB</title>
+<title>9&nbsp; Full SEM with Latent Variables in RTMB – Structural Equation Modeling with RTMB</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -78,31 +78,179 @@ div.csl-indent {
 }</style>
 
 
-<script src="sem_with_latent_files/libs/clipboard/clipboard.min.js"></script>
-<script src="sem_with_latent_files/libs/quarto-html/quarto.js" type="module"></script>
-<script src="sem_with_latent_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="sem_with_latent_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
-<script src="sem_with_latent_files/libs/quarto-html/popper.min.js"></script>
-<script src="sem_with_latent_files/libs/quarto-html/tippy.umd.min.js"></script>
-<script src="sem_with_latent_files/libs/quarto-html/anchor.min.js"></script>
-<link href="sem_with_latent_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="sem_with_latent_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="sem_with_latent_files/libs/bootstrap/bootstrap.min.js"></script>
-<link href="sem_with_latent_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="sem_with_latent_files/libs/bootstrap/bootstrap-d6a003b94517c951b2d65075d42fb01b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bayesian_sem.html" rel="next">
+<link href="./correlated_error.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
 
 
 </head>
 
-<body class="fullcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
-<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./sem_with_latent.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Full SEM with Latent Variables in RTMB</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Structural Equation Modeling with RTMB</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Intro</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./linreg_rtmb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Exploring RTMB with Palmer Penguins: Linear Regression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./categorical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Categorical Values in Analyses with RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Piecewise Structural Equation Modeling in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem_fit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Assesing Whole Model Fit for SEMs in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem_predict.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Counterfactual Prediction and Simulation with SEMs in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Latent Variables with RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./correlated_error.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Correlated Errors, SEM, Instrumental Variables, and RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sem_with_latent.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Full SEM with Latent Variables in RTMB</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bayesian_sem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Full Luxury Bayesian SEM with RTMB and tmbstan</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#lets-make-a-model" id="toc-lets-make-a-model" class="nav-link active" data-scroll-target="#lets-make-a-model"><span class="header-section-number">9.1</span> Let’s make a model!</a></li>
+  <li><a href="#did-it-blend" id="toc-did-it-blend" class="nav-link" data-scroll-target="#did-it-blend"><span class="header-section-number">9.2</span> Did It Blend?</a>
+  <ul class="collapse">
+  <li><a href="#but-what-about-fit" id="toc-but-what-about-fit" class="nav-link" data-scroll-target="#but-what-about-fit"><span class="header-section-number">9.2.1</span> But What About Fit?</a></li>
+  </ul></li>
+  <li><a href="#what-about-d-separation" id="toc-what-about-d-separation" class="nav-link" data-scroll-target="#what-about-d-separation"><span class="header-section-number">9.3</span> What About D-Separation?</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">9.4</span> References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Full SEM with Latent Variables in RTMB</h1>
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Full SEM with Latent Variables in RTMB</span></h1>
 </div>
 
 
@@ -240,8 +388,8 @@ div.csl-indent {
 </div>
 </div>
 </div>
-<section id="lets-make-a-model" class="level2">
-<h2 class="anchored" data-anchor-id="lets-make-a-model">Let’s make a model!</h2>
+<section id="lets-make-a-model" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="lets-make-a-model"><span class="header-section-number">9.1</span> Let’s make a model!</h2>
 <p>My hope is, at this point, you see that the above is trivial. All we need to do is combine the CFA model we fit before with one additional equation where performance is influenced by genetic distance.</p>
 <div class="cell" data-warnings="false">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(RTMB)</span>
@@ -349,8 +497,8 @@ div.csl-indent {
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>     <span class="fu">nlminb</span>(par, fn, gr))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="did-it-blend" class="level2">
-<h2 class="anchored" data-anchor-id="did-it-blend">Did It Blend?</h2>
+<section id="did-it-blend" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="did-it-blend"><span class="header-section-number">9.2</span> Did It Blend?</h2>
 <p>As we have done previously, let’s see if the coefficients match what we’d get from fitting using covariance-based estimation with lavaan!</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lavaan)</span>
@@ -428,8 +576,8 @@ div.csl-indent {
 </div>
 </div>
 <p>Close! There is one difference - apparently the variance estimates for clone diameter and number of stems is worse in lavaan. I’m unclear why, and would be worth tracking down, but, for now, rtmb appears to be doing a better job. Huh…. Coefficients for loadings are the same…</p>
-<section id="but-what-about-fit" class="level3">
-<h3 class="anchored" data-anchor-id="but-what-about-fit">But What About Fit?</h3>
+<section id="but-what-about-fit" class="level3" data-number="9.2.1">
+<h3 data-number="9.2.1" class="anchored" data-anchor-id="but-what-about-fit"><span class="header-section-number">9.2.1</span> But What About Fit?</h3>
 <p>This is a funny model. In some ways, it’s just a regression - <code>performance ~ distance</code> for which we cannot assess fit. But, because it’s a model with a latent variable with 3 indicators, we actually have 2 residual degrees of freedom. We can see this in the lavaan fit -</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fit_lavaan</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -578,8 +726,8 @@ Model Test User Model:
 <p>Why am I not just fitting a big vcov matrix? You could in this case, but, as you have more interesting model structures - mixed models, non-normal models, etc, you’re going to need to do some extra work to create and fit the appropriate saturated model. But, with some thought, you can!</p>
 </section>
 </section>
-<section id="what-about-d-separation" class="level2">
-<h2 class="anchored" data-anchor-id="what-about-d-separation">What About D-Separation?</h2>
+<section id="what-about-d-separation" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="what-about-d-separation"><span class="header-section-number">9.3</span> What About D-Separation?</h2>
 <p>D-Separation is trickier. How do we deal with D-sep with DAGs and correlated errors? Fortunately, <a href="https://www.tandfonline.com/doi/full/10.1080/10705511.2020.1871355?scroll=top&amp;needAccess=true#abstract"><span class="citation" data-cites="shipleyTestingPiecewiseStructural2021">Shipley and Douma (<span>2021</span>)</span></a> have thought about this. They have a clever procedure to convert a model’s DAG into a Mixed Acyclic Graph (MAG) that allows for the construction of a proper basis set. I’m not going to go over it in detail, but in essence, it involves replacing latent variables and correlated errors with either directed or undirected paths depending on what role they play in a model and accounting for additional relationships engendered by the removal. In the case of this model, because this is a regression model, we end up with a MAG that has no basis set. But don’t take my word for it! We can use Shipley’s <code>ggm</code> and <code>CauseAndCorrelation</code> packages to examine it.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">#pak::pak(c("ggm", "BillShipley/CauseAndCorrelation"))</span></span>
@@ -641,17 +789,18 @@ No elements in the basis set </code></pre>
 <p>That’s right, null!</p>
 <p>But if there HAD been a basis set, we could have then built the appropriate models and evaluated each conditional independence claim as before.</p>
 </section>
-<section id="references" class="level2 unnumbered">
+<section id="references" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="references"><span class="header-section-number">9.4</span> References</h2>
 
 
-</section>
-
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-shipleyTestingPiecewiseStructural2021" class="csl-entry" role="listitem">
 Shipley, Bill, and Jacob C. Douma. 2021. <span>“Testing <span>Piecewise Structural Equations Models</span> in the <span>Presence</span> of <span>Latent Variables</span> and <span>Including Correlated Errors</span>.”</span> <em>Structural Equation Modeling: A Multidisciplinary Journal</em> 28 (4): 582–89. <a href="https://doi.org/10.1080/10705511.2020.1871355">https://doi.org/10.1080/10705511.2020.1871355</a>.
 </div>
-</div></section></div></main>
-<!-- /main column -->
+</div>
+</section>
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -1052,6 +1201,18 @@ Shipley, Bill, and Jacob C. Douma. 2021. <span>“Testing <span>Piecewise Struct
     }
   });
   </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./correlated_error.html" class="pagination-link" aria-label="Correlated Errors, SEM, Instrumental Variables, and RTMB">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Correlated Errors, SEM, Instrumental Variables, and RTMB</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bayesian_sem.html" class="pagination-link" aria-label="Full Luxury Bayesian SEM with RTMB and tmbstan">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Full Luxury Bayesian SEM with RTMB and tmbstan</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 
 
