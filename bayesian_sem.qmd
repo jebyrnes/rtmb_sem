@@ -3,7 +3,7 @@ title: "Full Luxury Bayesian SEM with RTMB and tmbstan"
 format: html
 ---
 
-This exploration into using RTMB for Structural Equation Modeling has been a hoot. But, one goal I've always tried to hit is Fully Automated Luxury G- I mean, Fully Automated Luxury Bayesian Structural Equation Modeling. I wrote a little bit on how to do [SEM with brms last year](https://jebyrnes.github.io/bayesian_sem/bayesian_sem.html#latent-variables) while procasticoding (which, honestly, this series arises out of as well). 
+This exploration into using RTMB for Structural Equation Modeling has been a hoot. But, one goal I've always tried to hit is Fully Automated Luxury Bayesian Structural Equation Modeling. I wrote a little bit on how to do [SEM with brms last year](https://jebyrnes.github.io/bayesian_sem/bayesian_sem.html#latent-variables) while procasticoding (which, honestly, this series arises out of as well). 
 
 ## Bayes and TMB
 
